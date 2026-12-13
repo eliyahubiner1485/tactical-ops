@@ -35,3 +35,44 @@ func _emit_progress() -> void:
 	var labels := {"kill": "אויבים שחוסלו", "collect": "תיקי מודיעין", "boss": "המפקד"}
 	var label: String = labels[m["type"]]
 	objective_progress.emit("%s: %d/%d" % [label, progress, int(m["count"])])
+
+# ---------- procedural sounds (no asset files needed) ----------
+var _shot: AudioStreamWAV
+var _click: AudioStreamWAV
+
+func gunshot() -> AudioStreamWAV:
+	if _shot == null:
+		_shot = _make_sound(0.5, true)
+	return _shot
+
+func click() -> AudioStreamWAV:
+	if _click == null:
+		_click = _make_sound(0.16, false)
+	return _click
+
+func _make_sound(length: float, shot: bool) -> AudioStreamWAV:
+	var rate := 22050
+	var n := int(rate * length)
+	var data := PackedByteArray()
+	data.resize(n * 2)
+	var lp := 0.0
+	for i in n:
+		var t := float(i) / float(rate)
+		var noise := randf_range(-1.0, 1.0)
+		var s := 0.0
+		if shot:
+			lp = lp + (noise - lp) * 0.3
+			s = lp * exp(-t * 12.0) * 1.5 + sin(TAU * 52.0 * t) * exp(-t * 20.0) * 0.9 + noise * exp(-t * 70.0) * 0.7
+		else:
+			var e := exp(-t * 90.0)
+			if t > 0.08:
+				e += exp(-(t - 0.08) * 90.0)
+			s = noise * e * 0.6
+		s = clampf(s, -1.0, 1.0)
+		data.encode_s16(i * 2, int(s * 32000.0))
+	var w := AudioStreamWAV.new()
+	w.format = AudioStreamWAV.FORMAT_16_BITS
+	w.mix_rate = rate
+	w.stereo = false
+	w.data = data
+	return w
