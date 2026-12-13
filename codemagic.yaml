@@ -36,7 +36,7 @@ workflows:
           export GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$HOME/debug.keystore
           export GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey
           export GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
-          mkdir -p build
+          mkdir -p build; for f in [0-9]-*.gd; do if [ -e "$f" ]; then mv -f "$f" "${f#*-}"; fi; done; ls -la *.gd
           "$GODOT" --headless --import || "$GODOT" --headless --editor --quit || true
           "$GODOT" --headless --export-debug "Android" build/tactical-ops.apk
           ls -la build
