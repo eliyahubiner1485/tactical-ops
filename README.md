@@ -6,7 +6,7 @@ Realistic mobile tactical shooter built with Godot 4.3 (Mobile renderer).
 - 3 story missions (Hebrew)
 - Red dot and 4x scope aiming, recoil and sway
 - Generated gunshot sounds, no audio files needed
-- Touch controls: left stick to move, drag on the right to aim, FIRE / RELOAD / JUMP buttons
+- Touch controls: left stick to move, drag on the right to aim, FIRE / R / JUMP / AIM buttons
 
 The APK is built in the cloud by Codemagic (`codemagic.yaml`).
 
